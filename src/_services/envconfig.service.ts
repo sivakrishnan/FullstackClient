@@ -1,0 +1,23 @@
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EnvconfigService {
+
+  private config!: Record<string, any>;
+
+  load(): Promise<void> {
+    return fetch('assets/config.json')
+      .then(res => res.json())
+      .then(data => this.config = data);
+  }
+
+  get apiUrl(): string {
+    return this.config['apiUrl'];
+  }
+
+  get appName(): string {
+    return this.config['appName'];
+  }
+}
