@@ -51,7 +51,8 @@ export class GenderComponent implements AfterViewInit {
     this._genderService.delete(element.pkmasGenderID).subscribe({
       next: res => {
         if (res.isSuccess) {
-          this.bindGrid();
+          //this.bindGrid();
+          this.dataSource.data = this.dataSource.data.filter(item => item.pkmasGenderID !== element.pkmasGenderID);
           this.snackBar.open(res.resMsg, 'Close', {
             duration: 3000
           });
